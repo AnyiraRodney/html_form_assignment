@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enhanced Form Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    header, main, footer {
+      margin-bottom: 2em;
+    }
+    fieldset {
+      margin-bottom: 1.5em;
+      padding: 1em;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 10px;
+    }
+    label {
+      display: block;
+      margin-top: 0.5em;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.4em;
+      margin-top: 0.3em;
+      box-sizing: border-box;
+      border: 1px solid #999;
+      border-radius: 3px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 1em;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 0.5em;
+      text-align: left;
+    }
+    img, video {
+      max-width: 100%;
+      height: auto;
+      margin-top: 1em;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Enhanced HTML5 Form Demo</h1>
+    <p>This page showcases a well-structured document with semantic layout, tables, lists, media, and a fully featured form.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Favorite Fruits List</h2>
+      <ul>
+        <li>Apples</li>
+        <li>Bananas</li>
+        <li>Cherries</li>
+        <li>Mangoes</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sample Price Table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price (USD)</th>
+            <th>Available</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Apples</td>
+            <td>1.20</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Bananas</td>
+            <td>0.75</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Cherries</td>
+            <td>2.50</td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Sample Media</h2>
+      <img src="https://via.placeholder.com/600x200?text=Sample+Image" alt="Sample placeholder image" />
+      <video controls>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <section>
+      <h2>Complete HTML5 Form</h2>
+      <form action="#" method="post" autocomplete="on" novalidate>
+        <fieldset>
+          <legend>Personal Information</legend>
+
+          <label for="fullname">Full Name <span aria-label="required">*</span></label>
+          <input
+            type="text"
+            id="fullname"
+            name="fullname"
+            placeholder="Enter your full name"
+            required
+            autocomplete="name"
+          />
+
+          <label for="email">Email Address <span aria-label="required">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@mail.com"
+            required
+            autocomplete="email"
+          />
+
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+1-555-555-5555"
+            pattern="^\+?[0-9\s\-]{7,15}$"
+            autocomplete="tel"
+          />
+
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" max="2005-12-31" />
+        </fieldset>
+
+        <fieldset>
+          <legend>Account Details</legend>
+
+          <label for="username">Username <span aria-label="required">*</span></label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Choose a username"
+            required
+            minlength="5"
+            maxlength="15"
+            autocomplete="username"
+          />
+
+          <label for="password">Password <span aria-label="required">*</span></label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a strong password"
+            required
+            minlength="8"
+            autocomplete="new-password"
+          />
+
+          <label for="confirm_password">Confirm Password <span aria-label="required">*</span></label>
+          <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Re-enter your password"
+            required
+            minlength="8"
+            autocomplete="new-password"
+            readonly
+            onfocus="this.removeAttribute('readonly');"
+          />
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferences</legend>
+
+          <label for="country">Country</label>
+          <select id="country" name="country" required>
+            <option value="" disabled selected>Select your country</option>
+            <option value="us">United States</option>
+            <option value="ca">Canada</option>
+            <option value="uk">United Kingdom</option>
+            <option value="au">Australia</option>
+          </select>
+
+          <label>Subscribe to newsletter?</label>
+          <input type="radio" id="subscribe_yes" name="subscribe" value="yes" checked />
+          <label for="subscribe_yes">Yes</label>
+          <input type="radio" id="subscribe_no" name="subscribe" value="no" />
+          <label for="subscribe_no">No</label>
+
+          <label for="comments">Additional Comments</label>
+          <textarea
+            id="comments"
+            name="comments"
+            rows="4"
+            placeholder="Write your comments here..."
+          ></textarea>
+        </fieldset>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Your Name. All rights reserved.</p>
+  </footer>
+</body>
+</html>
